@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buxton Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #1a7a4a;
+            --green-light: #25a862;
+            --green-pale: #e8f7ef;
+            --orange: #f05c2a;
+            --orange-pale: #fff0eb;
+            --yellow: #f5c518;
+            --blue: #1a6fc4;
+            --blue-pale: #e8f0fb;
+            --dark: #0f1f15;
+            --gray: #6b7c74;
+            --border: #d4e8dc;
+            --white: #ffffff;
+            --bg: #f2f7f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--green);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(26,122,74,0.3);
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        .header-icon {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+            transition: background 0.2s;
+        }
+        .header-icon:hover { background: rgba(255,255,255,0.25); }
+
+        /* SEARCH + REPORT BAR */
+        .top-bar {
+            background: white;
+            padding: 14px 20px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            animation: slideDown 0.4s ease;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--dark);
+            background: var(--bg);
+            outline: none;
+            transition: border 0.2s;
+        }
+        .search-input:focus { border-color: var(--green); }
+
+        .btn-report {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-report:hover { background: #d44e22; transform: scale(1.03); }
+
+        /* ALERT BANNER */
+        .alert-banner {
+            margin: 16px 20px;
+            background: var(--orange-pale);
+            border: 1.5px solid #f9c4ae;
+            border-left: 5px solid var(--orange);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeIn 0.5s ease 0.1s both;
+        }
+
+        .alert-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .alert-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .alert-text p {
+            font-size: 14px;
+            color: #7a3010;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 20px;
+            margin-bottom: 10px;
+            animation: fadeIn 0.5s ease 0.2s both;
+        }
+
+        /* REPORTS LIST */
+        .reports-list {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: fadeIn 0.5s ease 0.3s both;
+        }
+
+        .report-card {
+            background: white;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1.5px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .report-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+        }
+
+        .report-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .report-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-blue { background: var(--blue); }
+        .dot-yellow { background: var(--yellow); }
+        .dot-orange { background: var(--orange); }
+
+        .report-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .report-badge {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .badge-progress { background: var(--blue-pale); color: var(--blue); }
+        .badge-reported { background: #fffbe6; color: #a07800; }
+        .badge-review { background: var(--orange-pale); color: var(--orange); }
+
+        /* MAP SECTION */
+        .map-section {
+            margin: 20px;
+            background: white;
+            border-radius: 16px;
+            border: 1.5px solid var(--border);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease 0.4s both;
+        }
+
+        .map-placeholder {
+            height: 150px;
+            background: linear-gradient(135deg, #c8e6d4 0%, #a8d5ba 50%, #88c4a0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--green);
+        }
+
+        .map-placeholder .pin { font-size: 36px; }
+        .map-placeholder p {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Buxton<span>Connect</span></div>
+        <button class="header-icon">✉</button>
+    </header>
+
+    <div class="top-bar">
+        <input class="search-input" type="text" placeholder="🔍 Search reports...">
+        <a href="/report/" class="btn-report">⚠ Report Issue</a>
+    </div>
+
+    <div class="alert-banner">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text">
+            <strong>Active Alert</strong>
+            <p>Power Outage in Area — Be Prepared</p>
+        </div>
+    </div>
+
+    <div class="section-title">Recent Reports</div>
+
+    <div class="reports-list">
+        <div class="report-card">
+            <div class="report-left">
+                <div class="report-dot dot-blue"></div>
+                <div class="report-name">Water Outage</div>
+            </div>
+            <span class="report-badge badge-progress">In Progress</span>
+        </div>
+        <div class="report-card">
+            <div class="report-left">
+                <div class="report-dot dot-yellow"></div>
+                <div class="report-name">Pothole on Main Road</div>
+            </div>
+            <span class="report-badge badge-reported">Reported</span>
+        </div>
+        <div class="report-card">
+            <div class="report-left">
+                <div class="report-dot dot-orange"></div>
+                <div class="report-name">Downed Power Line</div>
+            </div>
+            <span class="report-badge badge-review">Under Review</span>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <div class="map-placeholder">
+            <div class="pin">📍</div>
+            <p>Map Location</p>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
